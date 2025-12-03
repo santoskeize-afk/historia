@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>História Interativa</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Arial", sans-serif;
+            background: #1c1c1c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+        .container {
+            width: 900px;
+            background: #ffffff10;
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px #00000060;
+        }
+        .imagem {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 20px;
+        }
+        #texto {
+            font-size: 22px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            padding: 15px;
+            background: #00000040;
+            border-radius: 8px;
+        }
+        button {
+            padding: 12px 18px;
+            margin: 6px 0;
+            font-size: 18px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #4caf50;
+            color: white;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #45a049;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="imagem" class="imagem"></div>
+    <div id="texto"></div>
+    <div id="opcoes"></div>
+</div>
+
+<script>
+let cenas = {
+
+    inicio: {
+        texto: "Certa vez na escola eu e meus amigos estávamos entediados, porque estavam brecando a gente de sair da escola.",
+        imagem: "https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Pular janela", destino: "pularJanela" },
+            { texto: "Esperar", destino: "esperar" }
+        ]
+    },
+
+    /* --- RAMO 1: PULAR A JANELA --- */
+
+    pularJanela: {
+        texto: "Eu e meus amigos tivemos a ideia de pular a janela e ir até o portão. Mas quando chegamos lá... ele estava trancado.",
+        imagem: "https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Tentar escalar o portão", destino: "escalarPortao" },
+            { texto: "Procurar outra saída", destino: "buscarSaida" },
+            { texto: "Voltar", destino: "inicio" }
+        ]
+    },
+
+    escalarPortao: {
+        texto: "Tentamos escalar o portão. Um dos meus amigos quase conseguiu... até que o inspetor apareceu!",
+        imagem: "https://images.pexels.com/photos/1227523/pexels-photo-1227523.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Correr", destino: "fugaInspetor" },
+            { texto: "Fingir inocência", destino: "inocencia" }
+        ]
+    },
+
+    fugaInspetor: {
+        texto: "Saímos correndo, mas o inspetor era mais rápido e nos pegou. Levamos advertência.",
+        imagem: "https://images.pexels.com/photos/1340584/pexels-photo-1340584.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Recomeçar", destino: "inicio" }
+        ]
+    },
+
+    inocencia: {
+        texto: "Tentamos fingir que só estávamos 'alongando'. O inspetor desconfiou, mas deixou passar.",
+        imagem: "https://images.pexels.com/photos/452738/pexels-photo-452738.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Voltar", destino: "inicio" }
+        ]
+    },
+
+    buscarSaida: {
+        texto: "Fomos procurar outra saída e encontramos um portão pequeno atrás da quadra.",
+        imagem: "https://images.pexels.com/photos/257970/pexels-photo-257970.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Tentar abrir", destino: "abrirPortao" },
+            { texto: "Voltar", destino: "inicio" }
+        ]
+    },
+
+    abrirPortao: {
+        texto: "O portão estava velho e abriu com um empurrão! Conseguimos sair da escola!",
+        imagem: "https://images.pexels.com/photos/147070/pexels-photo-147070.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Final — Voltar ao início", destino: "inicio" }
+        ]
+    },
+
+    /* --- RAMO 2: ESPERAR --- */
+
+    esperar: {
+        texto: "Decidimos esperar a professora abrir a porta. Mas ela demorou mais do que o normal.",
+        imagem: "https://images.pexels.com/photos/414409/pexels-photo-414409.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Pedir ajuda a outro professor", destino: "procurarProfessor" },
+            { texto: "Continuar esperando", destino: "esperarMais" }
+        ]
+    },
+
+    procurarProfessor: {
+        texto: "Fomos procurar outro professor e encontramos o coordenador.",
+        imagem: "https://images.pexels.com/photos/256431/pexels-photo-256431.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Explicar tudo", destino: "explicar" },
+            { texto: "Inventar desculpa", destino: "mentir" }
+        ]
+    },
+
+    explicar: {
+        texto: "Explicamos a situação. O coordenador abriu a porta e elogiou nossa paciência.",
+        imagem: "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Voltar ao início", destino: "inicio" }
+        ]
+    },
+
+    mentir: {
+        texto: "Tentamos mentir, mas o coordenador descobriu e deu bronca em todo mundo.",
+        imagem: "https://images.pexels.com/photos/3182758/pexels-photo-3182758.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Recomeçar", destino: "inicio" }
+        ]
+    },
+
+    esperarMais: {
+        texto: "Esperamos mais um pouco até descobrir que a professora estava presa no trânsito.",
+        imagem: "https://images.pexels.com/photos/1395804/pexels-photo-1395804.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        opcoes: [
+            { texto: "Voltar ao início", destino: "inicio" }
+        ]
+    }
+
+};
+
+let atual = "inicio";
+
+function mostrarCena() {
+    const cena = cenas[atual];
+
+    document.getElementById("texto").innerText = cena.texto;
+    document.getElementById("imagem").style.backgroundImage = `url('${cena.imagem}')`;
+
+    const botoes = document.getElementById("opcoes");
+    botoes.innerHTML = "";
+
+    cena.opcoes.forEach(op => {
+        const btn = document.createElement("button");
+        btn.innerText = op.texto;
+        btn.onclick = () => {
+            atual = op.destino;
+            mostrarCena();
+        };
+        botoes.appendChild(btn);
+    });
+}
+
+window.onload = mostrarCena;
+</script>
+
+</body>
+</html>
